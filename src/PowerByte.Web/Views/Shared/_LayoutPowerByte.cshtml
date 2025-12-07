@@ -1,0 +1,568 @@
+﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@using PowerByte.Web.Services
+@inject ISeoService SeoService
+
+@{
+    var seo = ViewBag.Seo as PowerByte.Web.Models.SeoViewModel;
+    if (seo == null)
+    {
+        // Fallback si no se asignó SEO (no debería pasar)
+        seo = new PowerByte.Web.Models.SeoViewModel
+        {
+            Title = "PowerByte Latam • Soluciones digitales a la Medida",
+            Description = "Explora productos y servicios Microsoft para tu hogar o empresa. Compra diseño gráfico, hosting, dominios, alojamiento en la nube, correos corporativos, Zafiro Software y mucho más.",
+            Keywords = "PowerByte Latam, soluciones digitales, desarrollo web, diseño gráfico, hosting, dominios, correos corporativos, software a la medida, Colombia",
+            ImageUrl = "/images/seo/logo.webp",
+            Author = "PowerByte Latam Soluciones Integrales",
+            Language = "es-CO",
+            Locale = "es_CO",
+            SiteName = "PowerByte Latam"
+        };
+    }
+}
+
+<!DOCTYPE html>
+<html lang="@seo.Language">
+<head>
+    <noscript><meta http-equiv="refresh" content="0; url=@Url.Page("/NoJS",null)" /></noscript>
+    
+    <!-- DNS Prefetch y Preconnect para optimización de velocidad -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
+    <link rel="dns-prefetch" href="//www.google-analytics.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    
+    <!-- Charset y Compatibilidad -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- hreflang para SEO multilingüe -->
+    <link rel="alternate" hreflang="es" href="https://powerbytelatam.com/es/" />
+    <link rel="alternate" hreflang="en" href="https://powerbytelatam.com/en/" />
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>@seo.Title</title>
+    <meta name="description" content="@seo.Description">
+    <meta name="keywords" content="@seo.Keywords">
+    <meta name="author" content="@seo.Author">
+    <meta name="robots" content="@(seo.NoIndex ? "noindex" : "index"),@(seo.NoFollow ? "nofollow" : "follow")">
+    <meta name="language" content="@seo.Language">
+    <meta name="revisit-after" content="@seo.RevisitAfter">
+    <meta name="theme-color" content="@seo.ThemeColor">
+
+    <!-- Canonical URL -->
+    @if (!string.IsNullOrEmpty(seo.CanonicalUrl))
+    {
+        <link rel="canonical" href="@seo.CanonicalUrl">
+    }
+    else
+    {
+        <link rel="canonical" href="@Context.Request.Scheme://@Context.Request.Host@Context.Request.Path" />
+    }
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="@seo.CanonicalUrl">
+    <meta property="og:title" content="@seo.Title">
+    <meta property="og:description" content="@seo.Description">
+    <meta property="og:image" content="@seo.ImageUrl">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="@seo.SiteName">
+    <meta property="og:locale" content="@seo.Locale">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="@seo.CanonicalUrl">
+    <meta property="twitter:title" content="@seo.Title">
+    <meta property="twitter:description" content="@seo.Description">
+    <meta property="twitter:image" content="@seo.ImageUrl">
+    @if (!string.IsNullOrEmpty(seo.TwitterHandle))
+    {
+        <meta property="twitter:site" content="@seo.TwitterHandle">
+        <meta property="twitter:creator" content="@seo.TwitterHandle">
+    }
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="msapplication-TileColor" content="@seo.MsApplicationTileColor">
+    <meta name="mobile-web-app-capable" content="@seo.MobileWebAppCapable">
+    <meta name="apple-mobile-web-app-status-bar-style" content="@seo.AppleMobileWebAppStatusBarStyle">
+    <meta name="apple-mobile-web-app-title" content="@seo.AppleMobileWebAppTitle">
+    
+    <!-- Meta Tags Adicionales Críticos -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-navbutton-color" content="@seo.ThemeColor">
+    <meta name="msapplication-TileImage" content="~/images/favicon/web-app-manifest-192x192.png">
+    <meta name="msapplication-config" content="~/images/favicon/browserconfig.xml">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    
+    <!-- Performance -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Facebook App ID -->
+    @if (!string.IsNullOrEmpty(seo.FacebookAppId))
+    {
+        <meta property="fb:app_id" content="@seo.FacebookAppId">
+    }
+    
+    <!-- Google Search Console Verification -->
+    @if (!string.IsNullOrEmpty(seo.GoogleSiteVerification))
+    {
+        <meta name="google-site-verification" content="@seo.GoogleSiteVerification">
+    }
+    
+    <!-- Structured Data (JSON-LD) -->
+    @if (!string.IsNullOrEmpty(seo.StructuredData))
+    {
+        <script type="application/ld+json">
+            @Html.Raw(seo.StructuredData)
+        </script>
+    }
+    
+    <!-- Google Analytics -->
+    @if (!string.IsNullOrEmpty(seo.GoogleAnalyticsId))
+    {
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=@seo.GoogleAnalyticsId"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '@seo.GoogleAnalyticsId');
+        </script>
+    }
+    
+    <!-- Google Tag Manager -->
+    @if (!string.IsNullOrEmpty(seo.GoogleTagManagerId))
+    {
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','@seo.GoogleTagManagerId');</script>
+    }
+
+    <!-- Favicon Section -->
+    <link rel="icon" type="image/png" href="~/images/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="~/images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="~/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/images/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="PowerByte Latam" />
+    <link rel="manifest" href="~/images/favicon/site.webmanifest" />
+
+    <!-- Estilos críticos: Bootstrap (con preload para rendimiento) -->
+    <link rel="preload" href="@Url.Content("~/css/bootstrap.min.css")" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="@Url.Content("~/css/bootstrap.min.css")"></noscript>
+
+    <!-- Estilos esenciales -->
+    <link href="@Url.Content("~/css/plugins-css.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/fonts/fontawesome-free-6.7.2-web/css/all.min.css")" rel="stylesheet" />
+
+    <!-- Revolution Slider -->
+    <link rel="stylesheet" href="@Url.Content("~/js/revolution/css/extralayers.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/js/revolution/rs-plugin/css/settings.css")" />
+
+    <!-- Estilos propios -->
+    <link href="@Url.Content("~/css/style.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/css/responsive.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/css/custom.css")" rel="stylesheet" />
+
+    @RenderSection("Styles", required: false)
+
+
+    <script type="application/ld+json">
+        @Html.Raw(@"{
+          ""@context"": ""https://schema.org"",
+          ""@type"": ""Organization"",
+          ""name"": ""PowerByte Latam Soluciones Integrales"",
+          ""url"": ""https://powerbytelatam.com"",
+          ""logo"": ""https://powerbytelatam.com/images/seo/logo.webp"",
+          ""contactPoint"": {
+            ""@type"": ""ContactPoint"",
+            ""telephone"": ""+57-3012550304"",
+            ""contactType"": ""Atención al Cliente"",
+            ""areaServed"": ""CO"",
+            ""availableLanguage"": [""Spanish"", ""English""]
+          },
+          ""sameAs"": [
+            ""https://www.facebook.com/powerbytelatam"",
+            ""https://www.instagram.com/powerbytelatam"",
+            ""https://www.linkedin.com/company/powerbytelatam""
+          ]
+        }")
+    </script>
+</head>
+
+<body class="bg-white">
+    <!-- Google Tag Manager (noscript) -->
+    @if (!string.IsNullOrEmpty(seo.GoogleTagManagerId))
+    {
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=@seo.GoogleTagManagerId"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    }
+    
+    <div id="preloader">
+        <div class="orbit-loader">
+            <div class="orbit-ring"><div class="orbit-dot"></div></div>
+            <div class="orbit-ring"><div class="orbit-dot"></div></div>
+            <div class="orbit-ring"><div class="orbit-dot"></div></div>
+        </div>
+    </div>
+
+    <header id="header" class="header">
+
+        <div class="topbar">
+            <div class="container">
+                <div class="row search-main">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="topbar-left text-left">
+                            <ul>
+                                <li><i class="fa-solid fa-envelope-circle-check text-blue"></i> contacto@powerbytelatam.com</li>
+                                <li><i class="fa-solid fab fa-whatsapp text-blue"></i> +57 301 255 0304</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="topbar-right text-right">
+                            <ul>
+                                <li><a href="@Localizer["WhatsApp_URL_JD"]"          target="_blank"><i aria-label="WhatsApp PowerByte Latam"   class="fa-brands fa-whatsapp"></i></a></li>
+                                <li><a href="https://facebook.com/PowerByteLatam"    target="_blank"><i aria-label="Facebook PowerByte Latam"   class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="https://instagram.com/PowerByteLatam"   target="_blank"><i aria-label="Instagram PowerByte Latam"  class="fa-brands fa-instagram"></i></a></li>
+                                <li><a href="https://x.com/PowerByteLatam"           target="_blank"><i aria-label="X PowerByte Latam"          class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="https://linkedin.com/in/PowerByteLatam" target="_blank"><i aria-label="LinkedIn PowerByte Latam"   class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li class="language-selector">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm dropdown-toggle language-btn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            @(System.Globalization.CultureInfo.CurrentUICulture.Name == "es" ? "ES" : "EN")
+                                            <i class="fa fa-globe"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-right">
+                                            <li>
+                                                <a href="@Url.Action("ChangeLanguage", "PowerByte", new { culture = "es" })">
+                                                    <i class="fa fa-flag"></i> Español
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="@Url.Action("ChangeLanguage", "PowerByte", new { culture = "en" })">
+                                                    <i class="fa fa-flag"></i> English
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="home"></div>
+        
+        <div class="menu-main">
+            <div id="menu" class="navbar navbar-default">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                                <a class="navbar-brand" href="@Url.Action("Index", "PowerByte", new { area = "Index" })"> <img id="logo_img" src="@Url.Content("~/images/logo.png")" alt=""></a>
+                            </div>
+                            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                                <ul class="nav navbar-nav navbar-right">
+                                    <li><a href="@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#home" class="page-scroll">@Localizer["Menu_1"]</a></li>
+                                    <li><a href="@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#about" class="page-scroll">@Localizer["Menu_2"]</a></li>
+                                    <li><a href="@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#service" class="page-scroll">@Localizer["Menu_3"]</a></li>
+                                    <li><a href="@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#portfolio" class="page-scroll">@Localizer["Menu_4"]</a></li>
+                                    <li><a href="@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#contact" class="page-scroll">@Localizer["Menu_5"]</a></li>
+                                    <li class="dropdown">
+                                        <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                            @Localizer["Menu_6"] <i class="fa-solid fa-angle-down fa-indicator"></i>
+                                        </a>
+                                        <ul class="drop-down-multilevel dropdown-menu">
+                                            <li><a href="#">Opción futura 1</a></li>
+                                            <li><a href="#">Opción futura 2</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="flex h-screen overflow-hidden">
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <div class="overflow-y-auto">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @*Footer*@
+    <footer class="footer page-section-pt">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer-logo">
+                        <img id="logo-footer" class="pb-20" src="@Url.Content("~/images/logo.png")" alt="">
+                        <p class="text-white pb-10"> @Localizer["Footer_Info"]<a href="">@Localizer["Footer_Info_Link1"]</a></p>
+                    </div>
+                    <ul class="addresss-info">
+                        <li><i class="fa-solid fa-location-dot"></i> <p>KR 58C, #47-30, La Floresta, Cartagena Colombia<p> </li>
+                        <li><i class="fa-solid fab fa-whatsapp"></i>+57 301 255 0304</li>
+                        <li><i class="fa-solid fa-envelope-circle-check"></i>soporte@powerbyte.co</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recent-post footer-hedding">
+                        <h4 class="text-blue mb-30 mt-10">@Localizer["Footer_RecentPosts"]</h4>
+                        <div class="recent-post mb-30">
+                            <div class="recent-post-image">
+                                <img src="@Url.Content("~/images/portfolio/small/01.webp")" alt="">
+                            </div>
+                            <div class="recent-post-info">
+                                <a href="#">@Localizer["Footer_RecentPosts_1"]</a>
+                                <span><i class="fa-solid fa-calendar"></i> @Localizer["Footer_RecentPosts_1_Date"]</span>
+                            </div>
+                        </div>
+                        <div class="recent-post mb-30">
+                            <div class="recent-post-image">
+                                <img src="@Url.Content("~/images/portfolio/small/02.webp")" alt="">
+                            </div>
+                            <div class="recent-post-info">
+                                <a href="#">@Localizer["Footer_RecentPosts_2"]</a>
+                                <span><i class="fa-solid fa-calendar"></i> @Localizer["Footer_RecentPosts_1_Date"]</span>
+                            </div>
+                        </div>
+                        <div class="recent-post mb-30">
+                            <div class="recent-post-image">
+                                <img src="@Url.Content("~/images/portfolio/small/03.webp")" alt="">
+                            </div>
+                            <div class="recent-post-info">
+                                <a href="#">@Localizer["Footer_RecentPosts_3"]</a>
+                                <span><i class="fa-solid fa-calendar"></i> @Localizer["Footer_RecentPosts_1_Date"]</span>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <div class="recent-post-image">
+                                <img src="@Url.Content("~/images/portfolio/small/04.webp")" alt="">
+                            </div>
+                            <div class="recent-post-info">
+                                <a href="#">@Localizer["Footer_RecentPosts_4"]</a>
+                                <span><i class="fa-solid fa-calendar"></i> @Localizer["Footer_RecentPosts_1_Date"]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer-instagram footer-hedding">
+                        <h4 class="text-blue mb-30 mt-10">Instagram</h4>
+                        <div class="social-feed instagram-feed"></div>
+                    </div>
+                    <div class="footer-Newsletter footer-hedding mt-20">
+                        <h4 class="text-blue mb-20">Boletín</h4>
+                        <p class="text-white mb-20">@Localizer["Footer_Newsletter_text"]</p>
+                        <form id="newsletter-form">
+                        <div class="input-group divcenter">
+                                    <span class="input-group-addon"><i class="fa-solid fa-envelope-circle-check"></i></span>
+                                    <input id="newsletter-email" type="email" placeholder="@Localizer["Footer_Newsletter_Button_Placeholder"]" class="form-control" required>
+                            <span class="input-group-btn">
+                                        <button type="submit" id="newsletter-submit" class="btn btn-icon"><i class="fa-solid fa-paper-plane"></i></button>
+                            </span>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer-useful-link footer-hedding mb-20">
+                        <h4 class="text-blue mb-30 mt-10">@Localizer["Footer_UsefulLinks"]</h4>
+                        <ul>
+                            <li><a href="#">@Localizer["Footer_UsefulLinks_1"]</a></li>
+                            <li><a href="#">@Localizer["Footer_UsefulLinks_2"]</a></li>
+                            <li><a href="#">@Localizer["Footer_UsefulLinks_3"]</a></li>
+                            <li><a href="#">@Localizer["Footer_UsefulLinks_4"]</a></li>
+                            <li><a href="#">@Localizer["Footer_UsefulLinks_5"]</a></li>
+                        </ul>
+                    </div>
+                    <div class="tags footer-hedding">
+                        <h4 class="text-blue">@Localizer["Footer_Tags"]</h4>
+                        <ul>
+                            <li><a href="#">Bootstrap</a></li>
+                            <li><a href="#">HTML5</a></li>
+                            <li><a href="#">WordPress</a></li>
+                            <li><a href="#">CSS3</a></li>
+                            <li><a href="#">@Localizer["Footer_Tags_5"]</a></li>
+                            <li><a href="#">@Localizer["Footer_Tags_6"]</a></li>
+                            <li><a href="#">Bootstrap</a></li>
+                            <li><a href="#">HTML5</a></li>
+                            <li><a href="#">WordPress</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-widget mt-60">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <p class="text-white mt-15"> &copy;Copyright <span id="copyright"> <script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> <a href="#"> PowerByte Latam</a> @Localizer["Footer_CopyRight"] </p>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-widget-social">
+                            <ul>
+                                <li><a href="@Localizer["WhatsApp_URL_JD"]"               target="_blank" aria-label="WhatsApp PowerByte"  data-tooltip="whatsapp"> <i class="fa-brands fa-whatsapp"></i></a></li>
+                                <li><a href="https://www.facebook.com/PowerByteLatam"     target="_blank" aria-label="Facebook PowerByte"  data-tooltip="facebook"> <i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="https://www.instagram.com/PowerByteLatam"    target="_blank" aria-label="Instagram PowerByte" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i> </a></li>
+                                <li><a href="https://www.x.com/PowerByteLatam"            target="_blank" aria-label="X PowerByte"         data-tooltip="x">        <i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="https://www.linkedin.com/in/PowerByteLatam"  target="_blank" aria-label="LinkedIn PowerByte"  data-tooltip="Linkedin"> <i class="fa-brands fa-linkedin-in"></i> </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="back-to-top"><a class="top arrow" href="#top"><i class="fa-solid fa-arrow-up"></i></a></div>
+
+    <!--=================================
+    jquery -->
+    <!-- jquery  -->
+    <script type="text/javascript" src="@Url.Content("~/js/jquery.min.js")"></script>
+
+    <!-- bootstrap -->
+    <script type="text/javascript" src="@Url.Content("~/js/bootstrap.min.js")"></script>
+
+    <!-- plugins-jquery -->
+    <script defer type="text/javascript" src="@Url.Content("~/js/plugins-jquery.js")"></script>
+
+    <!-- appear -->
+    <script defer src="@Url.Content("~/js/jquery.appear.js")"></script>
+
+    <!-- popup -->
+    <script src="@Url.Content("~/js/popup/jquery.magnific-popup.js")"></script>
+
+    <!-- isotope -->
+    <script src="@Url.Content("~/js/isotope/isotope.pkgd.min.js")"></script>
+
+    <!-- skills -->
+    <script type="text/javascript" src="@Url.Content("~/js/skills-graph/jqbar.js")"></script>
+
+    <!-- videoBG -->
+    <script src="@Url.Content("~/js/video/jquery.vide.js")"></script>
+
+    <!-- counter -->
+    <script defer src="@Url.Content("~/js/counter/jquery.countTo.js")"></script>
+
+    <!-- revoluation -->
+    <script type="text/javascript" src="@Url.Content("~/js/revolution/rs-plugin/js/jquery.themepunch.tools.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/js/revolution/rs-plugin/js/jquery.themepunch.revolution.min.js")"></script>
+
+    <!-- custom -->
+    <script defer type="text/javascript" src="@Url.Content("~/js/custom.js")"></script>
+
+    <script type="text/javascript">
+        jQuery(document).ready(function() {
+            jQuery('.tp-banner').show().revolution(
+            {
+            dottedOverlay:"none",
+            delay:9000,
+            startwidth:1270,
+            startheight:1000,
+            hideThumbs:200,
+
+
+            thumbWidth:100,
+            thumbHeight:50,
+            thumbAmount:5,
+
+            navigationType:"off",
+            navigationArrows:"off",
+            navigationStyle:"off",
+
+            touchenabled:"on",
+            onHoverStop:"on",
+
+            swipe_velocity: 0.7,
+            swipe_min_touches: 1,
+            swipe_max_touches: 1,
+            drag_block_vertical: false,
+
+                        parallax:"mouse",
+            parallaxBgFreeze:"on",
+            parallaxLevels:[7,4,3,2,5,4,3,2,1,0],
+
+            keyboardNavigation:"off",
+
+            navigationHAlign:"center",
+            navigationVAlign:"bottom",
+            navigationHOffset:0,
+            navigationVOffset:20,
+
+            soloArrowLeftHalign:"left",
+            soloArrowLeftValign:"center",
+            soloArrowLeftHOffset:20,
+            soloArrowLeftVOffset:0,
+
+            soloArrowRightHalign:"right",
+            soloArrowRightValign:"center",
+            soloArrowRightHOffset:20,
+            soloArrowRightVOffset:0,
+
+            shadow:0,
+            fullWidth:"off",
+            fullScreen:"off",
+
+            spinner:"spinner4",
+
+            stopLoop:"off",
+            stopAfterLoops:-1,
+            stopAtSlide:-1,
+
+            shuffle:"off",
+
+            autoHeight:"off",
+            forceFullWidth:"off",
+
+            hideThumbsOnMobile:"off",
+            hideNavDelayOnMobile:1500,
+            hideBulletsOnMobile:"off",
+            hideArrowsOnMobile:"off",
+            hideThumbsUnderResolution:0,
+
+            hideSliderAtLimit:0,
+            hideCaptionAtLimit:0,
+            hideAllCaptionAtLilmit:0,
+            startWithSlide:0,
+            fullScreenOffsetContainer: ".header"
+            });
+        });
+    </script>
+    <script src="@Url.Content("~/js/newsletter.js")"></script>
+    <script src="@Url.Content("~/js/contact.js")"></script>
+    <script src="@Url.Content("~/js/lazy-loading.js")" defer></script>
+    <script src="@Url.Content("~/js/spa-routing.js")" defer></script>
+
+</body>
+</html>

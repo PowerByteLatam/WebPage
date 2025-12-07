@@ -1,0 +1,6 @@
+Add this video parent folder to all one-page themes folders.
+
+Example:
+
+Open one-page folder then open corporate-1 folder and then paste the video folder and that's it.
+

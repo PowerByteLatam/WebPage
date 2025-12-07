@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Slider_1_Line_1_Text" xml:space="preserve">
+    <value>¡Bienvenido a </value>
+  </data>
+  <data name="Slider_2_Line_1" xml:space="preserve">
+    <value>PowerByte Latam</value>
+  </data>
+  <data name="Slider_3_Line_1" xml:space="preserve">
+    <value>Innovación sin fronteras</value>
+  </data>
+  <data name="Slider_3_Line_2" xml:space="preserve">
+    <value>Escalamos tu negocio con soluciones tecnológicas integrales, procesos automatizados y conectividad global</value>
+  </data>
+  <data name="Slider_1_Line_1_Brand" xml:space="preserve">
+    <value>PowerByte Latam!</value>
+  </data>
+  <data name="Slider_1_Line_2" xml:space="preserve">
+    <value>Soluciones Digitales a la medida</value>
+  </data>
+  <data name="Slider_2_Line_2" xml:space="preserve">
+    <value>Excelencia tecnológica que impulsa resultados</value>
+  </data>
+  <data name="Slider_2_Line_3" xml:space="preserve">
+    <value>Desarrollo web avanzado, estrategias digitales efectivas y soluciones de infraestructura robustas</value>
+  </data>
+  <data name="Slider_1_Line_3" xml:space="preserve">
+    <value>Creamos soluciones web, móviles y corporativas para tu negocio</value>
+  </data>
+  <data name="Slider_1_Line_4" xml:space="preserve">
+    <value>Impulsa tu transformación digital con tecnología hecha en Colombia</value>
+  </data>
+  <data name="Slider_1_Button_1" xml:space="preserve">
+    <value>Ver Servicios</value>
+  </data>
+  <data name="Slider_2_Button_1" xml:space="preserve">
+    <value>Ver Servicios</value>
+  </data>
+  <data name="Slider_1_Button_2" xml:space="preserve">
+    <value>Consultoría</value>
+  </data>
+  <data name="Slider_2_Button_2" xml:space="preserve">
+    <value>Iniciar Proyecto</value>
+  </data>
+  <data name="About_Us_SubTittle" xml:space="preserve">
+    <value>Quiénes somos y qué hacemos</value>
+  </data>
+  <data name="About_Us_Tittle_2" xml:space="preserve">
+    <value>Conócenos mejor</value>
+  </data>
+  <data name="About_Us_Tittle_1" xml:space="preserve">
+    <value>Sobre nosotros</value>
+  </data>
+  <data name="About_Us_P_1_Text_1" xml:space="preserve">
+    <value>En PowerByte Latam ofrecemos </value>
+  </data>
+  <data name="About_Us_P_1_Text_2" xml:space="preserve">
+    <value>soluciones tecnológicas a la medida</value>
+  </data>
+  <data name="About_Us_P_1_Text_2_DataTittle" xml:space="preserve">
+    <value>sistemas, aplicaciones o plataformas desarrolladas específicamente para satisfacer las necesidades particulares de una empresa o negocio, en lugar de utilizar soluciones genéricas</value>
+  </data>
+  <data name="About_Us_P_1_Text_3" xml:space="preserve">
+    <value>para empresas que buscan crecer en la era digital. Nuestro equipo combina experiencia, creatividad y compromiso para ayudarte a lograr tus objetivos.</value>
+  </data>
+  <data name="About_Us_P_2_Text_1" xml:space="preserve">
+    <value>Diseñamos plataformas web, sistemas de gestión, branding visual, campañas de marketing digital y más, todo pensado en las necesidades reales de nuestros clientes.</value>
+  </data>
+  <data name="About_Us_P_3_Text_1" xml:space="preserve">
+    <value>Impulsamos negocios con herramientas digitales eficientes, modernas y seguras. ¡Transforma tu empresa con PowerByte Latam!</value>
+  </data>
+  <data name="About_Us_Check_1" xml:space="preserve">
+    <value>Desarrollos personalizados y escalables</value>
+  </data>
+  <data name="About_Us_Check_2" xml:space="preserve">
+    <value>Enfoque en resultados y experiencia del cliente</value>
+  </data>
+  <data name="About_Us_Check_3" xml:space="preserve">
+    <value>Innovación continua con tecnología de punta</value>
+  </data>
+  <data name="About_Us_Feature_1_Tittle" xml:space="preserve">
+    <value>Nuestra empresa</value>
+  </data>
+  <data name="About_Us_Feature_2_Tittle" xml:space="preserve">
+    <value>Nuestra misión</value>
+  </data>
+  <data name="About_Us_Feature_3_Tittle" xml:space="preserve">
+    <value>Nos apasiona</value>
+  </data>
+  <data name="About_Us_Feature_1_Text" xml:space="preserve">
+    <value>Somos una compañía colombiana que brinda soluciones digitales a la medida en desarrollo web, escritorio, diseño gráfico y más.</value>
+  </data>
+  <data name="About_Us_Feature_3_Text" xml:space="preserve">
+    <value>Nos apasiona ver crecer a las empresas a través de soluciones digitales funcionales, intuitivas y modernas.</value>
+  </data>
+  <data name="About_Us_Feature_2_Text" xml:space="preserve">
+    <value>Impulsar la transformación digital de nuestros clientes mediante tecnología hecha a la medida, accesible, efectiva y confiable.</value>
+  </data>
+  <data name="Counter_1" xml:space="preserve">
+    <value>Tazas de café servidas</value>
+  </data>
+  <data name="Counter_4" xml:space="preserve">
+    <value>Clientes satisfechos</value>
+  </data>
+  <data name="Counter_3" xml:space="preserve">
+    <value>Proyectos completados</value>
+  </data>
+  <data name="Counter_2" xml:space="preserve">
+    <value>Consultas atendidas</value>
+  </data>
+  <data name="Services_Tittle" xml:space="preserve">
+    <value>Nuestros Servicios</value>
+  </data>
+  <data name="Services_SubTittle" xml:space="preserve">
+    <value>Ofrecemos una gama completa de soluciones digitales adaptadas a cualquier necesidad empresarial.</value>
+  </data>
+  <data name="Services_Feature_1_Tittle" xml:space="preserve">
+    <value>Diseño Web</value>
+  </data>
+  <data name="Services_Feature_2_Tittle" xml:space="preserve">
+    <value>Desarrollo de Aplicaciones</value>
+  </data>
+  <data name="Services_Feature_3_Tittle" xml:space="preserve">
+    <value>Análisis SEO y Marketing</value>
+  </data>
+  <data name="Services_Feature_1_Text" xml:space="preserve">
+    <value>Creamos interfaces modernas, responsivas y personalizadas, alineadas a la identidad visual de tu marca.</value>
+  </data>
+  <data name="Services_Feature_2_Text" xml:space="preserve">
+    <value>Diseñamos y desarrollamos aplicaciones móviles, web y de escritorio a la medida de tus necesidades empresariales.</value>
+  </data>
+  <data name="Services_Feature_3_Text" xml:space="preserve">
+    <value>Impulsamos tu presencia en línea con estrategias efectivas de posicionamiento y marketing digital.</value>
+  </data>
+  <data name="Services_Feature_1_Check_1" xml:space="preserve">
+    <value>Diseño de plantillas web (UI)</value>
+  </data>
+  <data name="Services_Feature_2_Check_1" xml:space="preserve">
+    <value>Aplicaciones web progresivas (PWA)</value>
+  </data>
+  <data name="Services_Feature_3_Check_2" xml:space="preserve">
+    <value>Marketing en redes sociales</value>
+  </data>
+  <data name="Services_Feature_1_Check_2" xml:space="preserve">
+    <value>Diseño de sitios estáticos</value>
+  </data>
+  <data name="Services_Feature_2_Check_3" xml:space="preserve">
+    <value>Sistemas empresariales a medida</value>
+  </data>
+  <data name="Services_Feature_3_Check_4" xml:space="preserve">
+    <value>Análisis y métricas web</value>
+  </data>
+  <data name="Services_Feature_1_Check_3" xml:space="preserve">
+    <value>Diseño web a la medida</value>
+  </data>
+  <data name="Services_Feature_2_Check_4" xml:space="preserve">
+    <value>Paneles administrativos y dashboards</value>
+  </data>
+  <data name="Services_Feature_3_Check_5" xml:space="preserve">
+    <value>Publicidad en línea</value>
+  </data>
+  <data name="Services_Feature_1_Check_4" xml:space="preserve">
+    <value>Portales empresariales</value>
+  </data>
+  <data name="Services_Feature_2_Check_2" xml:space="preserve">
+    <value>Aplicaciones híbridas multiplataforma</value>
+  </data>
+  <data name="Services_Feature_3_Check_3" xml:space="preserve">
+    <value>Campañas de email marketing</value>
+  </data>
+  <data name="Services_Feature_1_Check_5" xml:space="preserve">
+    <value>Diseño responsive adaptable</value>
+  </data>
+  <data name="Services_Feature_2_Check_5" xml:space="preserve">
+    <value>Apps adaptables en móviles</value>
+  </data>
+  <data name="Services_Feature_3_Check_1" xml:space="preserve">
+    <value>Publicidad PPC (Pago por clic)</value>
+  </data>
+  <data name="Services_Skill_1_Tittle" xml:space="preserve">
+    <value>Software a la Medida</value>
+  </data>
+  <data name="Services_Skill_3_Tittle" xml:space="preserve">
+    <value>Hosting y Dominios</value>
+  </data>
+  <data name="Services_Skill_2_Tittle" xml:space="preserve">
+    <value>Desarrollo Web</value>
+  </data>
+  <data name="Services_Skill_4_Tittle" xml:space="preserve">
+    <value>Marketing Digital</value>
+  </data>
+  <data name="Services_Skill_1_Text" xml:space="preserve">
+    <value>Desarrollo de software a la medida para empresas que buscan soluciones eficientes, seguras y escalables.</value>
+  </data>
+  <data name="Services_Skill_3_Text" xml:space="preserve">
+    <value>Servicios integrales de hosting, dominios y mantenimiento para garantizar disponibilidad total.</value>
+  </data>
+  <data name="Services_Skill_2_Text" xml:space="preserve">
+    <value>Diseño y desarrollo de sitios web modernos, funcionales y adaptados a dispositivos móviles.</value>
+  </data>
+  <data name="Services_Skill_4_Text" xml:space="preserve">
+    <value>Marketing digital orientado a resultados: SEO, redes sociales y campañas efectivas.</value>
+  </data>
+  <data name="Portfolio_Tittle" xml:space="preserve">
+    <value>Nuestro Portafolio</value>
+  </data>
+  <data name="Portfolio_Subtittle" xml:space="preserve">
+    <value>Veamos qué es la creatividad!</value>
+  </data>
+  <data name="Portfolio_Filter_1" xml:space="preserve">
+    <value>todo</value>
+  </data>
+  <data name="Portfolio_Filter_2" xml:space="preserve">
+    <value>fotografía</value>
+  </data>
+  <data name="Portfolio_Filter_3" xml:space="preserve">
+    <value>ilustraciones</value>
+  </data>
+  <data name="Portfolio_Filter_4" xml:space="preserve">
+    <value>branding</value>
+  </data>
+  <data name="Portfolio_Filter_5" xml:space="preserve">
+    <value>diseño web</value>
+  </data>
+  <data name="Contact_Us_Tittle" xml:space="preserve">
+    <value>Contáctanos</value>
+  </data>
+  <data name="Contact_Us_SubTittle" xml:space="preserve">
+    <value>Hemos completado más de 150 proyectos para diversos clientes. Confíanos tu próximo proyecto.</value>
+  </data>
+  <data name="Contact_Us_Form_Tittle" xml:space="preserve">
+    <value>Formulario de Contacto</value>
+  </data>
+  <data name="Contact_Us_Form_SubTittle" xml:space="preserve">
+    <value>¡Será un placer saber de ti! Si tienes alguna pregunta, no dudes en enviarnos un mensaje. ¡Esperamos saber de ti pronto! Respondemos en un plazo de </value>
+  </data>
+  <data name="Contact_Us_Form_SubTittle_Span" xml:space="preserve">
+    <value>24 horas</value>
+  </data>
+  <data name="Contact_Us_Form_Email" xml:space="preserve">
+    <value>Correo electrónico*</value>
+  </data>
+  <data name="Contact_Us_Form_Name" xml:space="preserve">
+    <value>Nombre*</value>
+  </data>
+  <data name="Contact_Us_Form_WhatsApp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="Contact_Us_Form_Message" xml:space="preserve">
+    <value>Mensaje*</value>
+  </data>
+  <data name="Contact_Us_Form_Button" xml:space="preserve">
+    <value>Enviar mensaje</value>
+  </data>
+  <data name="WhatsApp_URL_JD" xml:space="preserve">
+    <value>https://wa.me/573012550304?text=Hola%20PowerByte%2C%20estoy%20interesado%20en%20sus%20servicios</value>
+  </data>
+  <data name="WhatsApp_URL_JM" xml:space="preserve">
+    <value>https://wa.me/573004595775?text=Hola%20PowerByte%2C%20estoy%20interesado%20en%20sus%20servicios</value>
+  </data>
+</root>

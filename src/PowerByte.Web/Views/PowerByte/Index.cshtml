@@ -1,0 +1,772 @@
+﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "PowerByte • Soluciones digitales a la Medida";
+    Layout = "~/Views/Shared/_LayoutPowerByte.cshtml";
+}
+
+@*Slider*@
+<section class="rev-slider">
+    <div class="tp-banner-container">
+        <div class="tp-banner">
+            <ul>
+                <!-- SLIDE  1-->
+                <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="on" class="rav-1">
+                    <!-- MAIN IMAGE -->
+                    <img src="@Url.Content("~/images/slider/slider-1.webp")" alt="slider-1.1" data-bgposition="center top" data-bgfit="normal" data-bgrepeat="no-repeat">
+                    <!-- LAYERS -->
+                    <!-- LAYER NR. 1 -->
+                    <div class="tp-caption title-2 lft fadeout tp-resizeme"
+                         data-x="60"
+                         data-y="372"
+                         data-speed="1000"
+                         data-start="600"
+                         data-easing="Power3.easeInOut"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 5; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_1_Line_1_Text"] <span class="text-blue">@Localizer["Slider_1_Line_1_Brand"]</span>
+                    </div>
+                    <!-- LAYER NR. 2 -->
+                    <div class="tp-caption title-2 sfb fadeout tp-resizeme"
+                         data-x="60"
+                         data-y="458"
+                         data-speed="1000"
+                         data-start="1600"
+                         data-easing="Power3.easeInOut"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_1_Line_2"]
+                    </div>
+                    <!-- LAYER NR. 3 -->
+                    <div class="tp-caption title-1-desc sfb fadeout tp-resizeme"
+                         data-x="60"
+                         data-y="557"
+                         data-speed="600"
+                         data-start="2950"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_1_Line_3"]
+                    </div>
+                    <!-- LAYER NR. 4 -->
+                    <div class="tp-caption title-1-desc sfb fadeout tp-resizeme"
+                         data-x="60"
+                         data-y="590"
+                         data-speed="600"
+                         data-start="2950"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_1_Line_4"]
+                    </div>
+                    <!-- LAYER NR. 5 -->
+                    <div class="tp-caption modern_medium_fat_white sfb fadeout tp-resizeme"
+                         data-x="70"
+                         data-y="660"
+                         data-speed="600"
+                         data-start="3700"
+                         data-easing="Power3.easeInOut"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.2"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 8; max-width: auto; max-height: auto; white-space: nowrap;">
+                        <a href='@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#service' class='button'><span>@Localizer["Slider_1_Button_1"]</span> </a>
+                    </div>
+                    <!-- LAYER NR. 6 -->
+                    <div class="tp-caption modern_medium_fat_white sfb fadeout tp-resizeme"
+                         data-x="235"
+                         data-y="660"
+                         data-speed="600"
+                         data-start="4000"
+                         data-easing="Power3.easeInOut"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.2"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 9; max-width: auto; max-height: auto; white-space: nowrap;">
+                        <a href='@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#contact' class='button button-white'><span>@Localizer["Slider_1_Button_2"]</span> </a>
+                    </div>
+                </li>
+
+                <!-- SLIDE  2-->
+                <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="on">
+                    <!-- MAIN IMAGE -->
+                    <img src="@Url.Content("~/images/slider/slider-2.webp")" alt="slider-1.2" data-bgposition="center top" data-bgfit="normal" data-bgrepeat="no-repeat">
+                    <!-- LAYERS -->
+                    <!-- LAYER NR. 1 -->
+                    <div class="tp-caption black-align-center lft fadeout tp-resizeme"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="-60"
+                         data-speed="600"
+                         data-start="1150"
+                         data-easing="easeOutBounce"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 5; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_2_Line_1"]
+                    </div>
+                    <!-- LAYER NR. 2 -->
+                    <div class="tp-caption extra-bold sfb fadeout tp-resizeme"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="20"
+                         data-speed="600"
+                         data-start="1550"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_2_Line_2"]
+                    </div>
+                    <!-- LAYER NR. 3 -->
+                    <div class="tp-caption desc-align-center sfb fadeout tp-resizeme text-center"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="90"
+                         data-speed="600"
+                         data-start="2200"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_2_Line_3"]
+                    </div>
+                    <!-- LAYER NR. 4 -->
+                    <div class="tp-caption desc-align-center sfl fadeout tp-resizeme"
+                         data-x="center" data-hoffset="-62"
+                         data-y="center" data-voffset="160"
+                         data-speed="600"
+                         data-start="2850"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 8; max-width: auto; max-height: auto; white-space: nowrap;">
+                        <a href='@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#service' class='button button-white'><span>@Localizer["Slider_2_Button_1"]</span> </a>
+                    </div>
+                    <!-- LAYER NR. 5 -->
+                    <div class="tp-caption desc-align-center sfr fadeout tp-resizeme"
+                         data-x="center" data-hoffset="100"
+                         data-y="center" data-voffset="160"
+                         data-speed="600"
+                         data-start="2850"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 9; max-width: auto; max-height: auto; white-space: nowrap;">
+                        <a href='@Url.Action("Index", "PowerByte", new { culture = System.Globalization.CultureInfo.CurrentUICulture.Name })#contact' class='button'><span>@Localizer["Slider_2_Button_2"]</span> </a>
+                    </div>
+                </li>
+
+                <!-- SLIDE  3-->
+                <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="off">
+                    <!-- MAIN IMAGE -->
+                    <img src="@Url.Content("~/js/revolution/images/transparent.png")" alt="" data-bgposition="center top" data-bgfit="cover" data-bgrepeat="no-repeat">
+                    <!-- LAYERS -->
+                    <!-- LAYER NR. 1 -->
+                    <div class="tp-caption tp-fade fullscreenvideo tp-videolayer"
+                         data-x="60"
+                         data-y="0"
+                         data-speed="300"
+                         data-start="500"
+                         data-easing="Power3.easeInOut"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-videowidth="100%" data-videoheight="100%" data-videocontrols="none" data-videoposter="@Url.Content("~/video/video.webp")" data-videomp4="@Url.Content("~/video/video.mp4")" data-posterOnMObile="off" data-videopreload="preload" data-videoloop="none" data-forceCover="1" data-aspectratio="16:9" data-endspeed="300"
+                         data-autoplay="true"
+                         data-autoplayonlyfirsttime="false"
+                         data-nextslideatend="true"
+                         data-volume="mute" data-forcerewind="on"
+                         style="z-index: 5; width:100%; height:100%;">
+                    </div>
+                    <!-- LAYER NR. 2 -->
+                    <div class="tp-caption text-white sft tp-resizeme"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="-30"
+                         data-speed="1000"
+                         data-start="700"
+                         data-easing="Power3.easeInOut"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="10"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">
+                        <img src="@Url.Content("~/js/revolution/images/slider-logo.png")" alt="">
+                    </div>
+
+                    <!-- LAYER NR. 3 -->
+                    <div class="tp-caption black-align-center sfb fadeout tp-resizeme"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="70"
+                         data-speed="1000"
+                         data-start="1200"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_3_Line_1"]
+                    </div>
+
+                    <!-- LAYER NR. 4 -->
+                    <div class="tp-caption desc-align-center sfb fadeout tp-resizeme"
+                         data-x="center" data-hoffset="0"
+                         data-y="center" data-voffset="140"
+                         data-speed="1000"
+                         data-start="2000"
+                         data-easing="Linear.easeNone"
+                         data-splitin="none"
+                         data-splitout="none"
+                         data-elementdelay="0.1"
+                         data-endelementdelay="0.1"
+                         data-endspeed="300"
+                         style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;">
+                        @Localizer["Slider_3_Line_2"]
+                    </div>
+
+                </li>
+            </ul>
+            <div class="tp-bannertimer"></div>
+        </div>
+    </div>
+</section>
+
+@*About*@
+<section id="about" class="about page-section-ptb">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="section-title text-center">
+                    <h1 class="text-blue">@Localizer["About_Us_Tittle_1"]</h1>
+                    <div class="title-line"></div>
+                    <p>@Localizer["About_Us_SubTittle"]</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="who-we-are-right">
+                    <h3 class="text-blue mb-20">@Localizer["About_Us_Tittle_2"]</h3>
+                    <p>@Localizer["About_Us_P_1_Text_1"]<span class="tooltip-content-2" data-placement="top" data-toggle="tooltip" data-original-title="@Localizer["About_Us_P_1_Text_2_DataTittle"]">@Localizer["About_Us_P_1_Text_2"]</span> @Localizer["About_Us_P_1_Text_3"]</p>
+                    <p>@Localizer["About_Us_P_2_Text_1"]</p>
+                    <ul class="who-we-are-about mt-20 mb-20">
+                        <li><i class="fa-regular fa-square-check"></i> @Localizer["About_Us_Check_1"]</li>
+                        <li><i class="fa-regular fa-square-check"></i> @Localizer["About_Us_Check_2"]</li>
+                        <li><i class="fa-regular fa-square-check"></i> @Localizer["About_Us_Check_3"]</li>
+                    </ul>
+                    <p>@Localizer["About_Us_P_3_Text_1"]</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="who-we-are-left">
+                    <div class="owl-carousel-1">
+                        <div class="item">
+                            <img src="@Url.Content("~/images/about/01.webp")" alt="">
+                        </div>
+                        <div class="item">
+                            <img src="@Url.Content("~/images/about/02.webp")" alt="">
+                        </div>
+                        <div class="item">
+                            <img src="@Url.Content("~/images/about/03.webp")" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br /><br />
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-4">
+                <div class="feature-1">
+                    <div class="feature-1-title">
+                        <span class="icon-like" aria-hidden="true"></span>
+                    </div>
+                    <div class="feature-1-info">
+                        <h3 class="text-back">@Localizer["About_Us_Feature_1_Tittle"]</h3>
+                        <p>@Localizer["About_Us_Feature_1_Text"]</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4">
+                <div class="feature-1">
+                    <div class="feature-1-title">
+                        <span class="icon-badge" aria-hidden="true"></span>
+                    </div>
+                    <div class="feature-1-info">
+                        <h3 class="text-back">@Localizer["About_Us_Feature_2_Tittle"]</h3>
+                        <p>@Localizer["About_Us_Feature_2_Text"]</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4">
+                <div class="feature-1">
+                    <div class="feature-1-title">
+                        <span class="icon-heart" aria-hidden="true"></span>
+                    </div>
+                    <div class="feature-1-info">
+                        <h3 class="text-back">@Localizer["About_Us_Feature_3_Tittle"]</h3>
+                        <p>@Localizer["About_Us_Feature_3_Text"]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@*Counter*@
+<section class="bg-1 bg-opacity-black-70 counter-main white-bg page-section-ptb">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-6 text-center">
+                <span class="icon-cup text-white" aria-hidden="true"></span>
+                <b class="timer" data-to="3968" data-speed="10000"></b>
+                <h5 class="text-white">@Localizer["Counter_1"]</h5>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-6 text-center">
+                <span class="icon-question text-white" aria-hidden="true"></span>
+                <b class="timer" data-to="5568" data-speed="10000"></b>
+                <h5 class="text-white">@Localizer["Counter_2"]</h5>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-6 text-center">
+                <span class="icon-check text-white" aria-hidden="true"></span>
+                <b class="timer" data-to="150" data-speed="10000"></b>
+                <h5 class="text-white">@Localizer["Counter_3"]</h5>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-6 text-center">
+                <span class="icon-emoticon-smile text-white" aria-hidden="true"></span>
+                <b class="timer" data-to="8908" data-speed="10000"></b>
+                <h5 class="text-white">@Localizer["Counter_4"]</h5>
+            </div>
+        </div>
+    </div>
+</section>
+
+@*Service*@
+<section id="service" class="service white-bg page-section-ptb">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="section-title text-center">
+                    <h1 class="text-blue">@Localizer["Services_Tittle"]</h1>
+                    <div class="title-line"></div>
+                    <p>@Localizer["Services_SubTittle"]</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <div class="feature-2">
+                    <span class="icon-screen-desktop" aria-hidden="true"></span>
+                    <h4>@Localizer["Services_Feature_1_Tittle"]</h4>
+                    <p class="mt-20">@Localizer["Services_Feature_1_Text"]</p>
+                    <ul class="feature-2-sec mt-30">
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_1_Check_1"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_1_Check_2"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_1_Check_3"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_1_Check_4"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_1_Check_5"]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="feature-2">
+                    <span class="fa-solid fa-code" aria-hidden="true"></span>
+                    <h4>@Localizer["Services_Feature_2_Tittle"]</h4>
+                    <p class="mt-20">@Localizer["Services_Feature_2_Text"]</p>
+                    <ul class="feature-2-sec mt-30">
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_2_Check_1"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_2_Check_2"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_2_Check_3"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_2_Check_4"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_2_Check_5"]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="feature-2">
+                    <span class="icon-graph" aria-hidden="true"></span>
+                    <h4>@Localizer["Services_Feature_3_Tittle"]</h4>
+                    <p class="mt-20">@Localizer["Services_Feature_3_Text"]</p>
+                    <ul class="feature-2-sec mt-30">
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_3_Check_1"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_3_Check_2"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_3_Check_3"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_3_Check_4"]</li>
+                        <li><i class="fa-solid fa-angle-right"></i> @Localizer["Services_Feature_3_Check_5"]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@*Skills*@
+<div id="video-background" class="bg-opacity-black-50" style="width: 100%;"
+     data-vide-bg="@Url.Content("~/video/video-1")"
+     data-vide-options="position: 0% 50%">
+    <div class="our-skills bg-opacity-black-50 page-section-pt">
+        <div class="container">
+            <script type="text/javascript">
+                // Objeto global con traducciones
+                window.translations = {
+                    skillsSoftware: '@Localizer["Services_Skill_1_Tittle"]',
+                    skillsWeb: '@Localizer["Services_Skill_2_Tittle"]',
+                    skillsHosting: '@Localizer["Services_Skill_3_Tittle"]',
+                    skillsMarketing: '@Localizer["Services_Skill_4_Tittle"]'
+                };
+            </script>
+            <div class="row">
+                <div class="bars skills">
+                    <div id="bar-9" class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <span class="bar-text">@Localizer["Services_Skill_1_Text"]</span>
+                    </div>
+                    <div id="bar-10" class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <span class="bar-text">@Localizer["Services_Skill_2_Text"]</span>
+                    </div>
+                    <div id="bar-11" class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <span class="bar-text">@Localizer["Services_Skill_3_Text"]</span>
+                    </div>
+                    <div id="bar-12" class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <span class="bar-text">@Localizer["Services_Skill_4_Text"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*Portfolio*@
+<div id="portfolio">
+    <section class="portfolio white-bg">
+        <div class="pattern page-section-pt">
+            <div class="container">
+                <div class="row">
+                    <div class="section-title text-center">
+                        <h1 class="text-blue">@Localizer["Portfolio_Tittle"]</h1>
+                        <div class="title-line"></div>
+                        <p>@Localizer["Portfolio_Subtittle"]</p>
+                    </div>
+                </div>
+            </div>
+            <div class="isotope-filters pb-60">
+                <button data-filter="" class="active">@Localizer["Portfolio_Filter_1"]</button>
+                <button data-filter=".photography">@Localizer["Portfolio_Filter_2"]</button>
+                <button data-filter=".illustration">@Localizer["Portfolio_Filter_3"]</button>
+                <button data-filter=".branding">@Localizer["Portfolio_Filter_4"]</button>
+                <button data-filter=".web-design">@Localizer["Portfolio_Filter_5"]</button>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="isotope popup-gallery full-screen columns-5">
+                <div class="grid-item photography illustration">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/01.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post vimeo video</a></span> *@
+                                <a class="popup-vimeo" href="https://vimeo.com/789141616"><i class="fa-solid fa-play"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/02.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/02.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/03.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/03.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item web-design">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/04.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/04.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography illustration">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/05.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/05.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/06.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/06.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/07.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/07.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/08.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/08.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item illustration">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/09.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/09.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item illustration">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/10.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/10.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/11.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/11.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/12.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/12.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/13.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/13.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/14.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/14.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item photography branding">
+                    <div class="portfolio-item">
+                        <img src="@Url.Content("~/images/portfolio/15.webp")" alt="">
+                        <div class="portfolio-overlay">
+                            <p>
+                                @* <span> <a href="#"> Post simple image </a></span> *@
+                                <a class="portfolio-img" href="@Url.Content("~/images/portfolio/15.webp")"><i class="fa-solid fa-plus"></i></a>
+                                @* <a class="link" href="#"><i class="fa-solid fa-link"></i></a> *@
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@*Map*@
+<section id="contact" class="white-bg contact clearfix page-section-pt">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="section-title text-center">
+                    <h1 class="text-blue">@Localizer["Contact_Us_Tittle"]</h1>
+                    <div class="title-line"></div>
+                    <p>@Localizer["Contact_Us_SubTittle"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="co-plr">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 col-md126">
+                    <div class="contact-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d450.53955160022946!2d-75.49152551419276!3d10.39646108615745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m0!4m3!3m2!1d10.39649258580751!2d-75.49152181895158!5e0!3m2!1ses!2sco!4v1752129558953!5m2!1ses!2sco" width="100%" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@*Contact*@
+<section class="bg-2 contact-info bg-opacity-black-80 page-section-ptb">
+    <div class="container">
+        <div class="col-lg-12 col-md-12">
+            <div class="clearfix">
+                <h2 class="text-white text-center mb-20">@Localizer["Contact_Us_Form_Tittle"]</h2>
+                <p class="text-white mb-50 text-center sub-title">
+                    @Localizer["Contact_Us_Form_SubTittle"] <span class="tooltip-content-2" data-original-title="Lun-Vie 10am–7pm (GMT +1)" data-toggle="tooltip" data-placement="top">@Localizer["Contact_Us_Form_SubTittle_Span"]</span>.
+                </p>
+
+                <div id="contact-form" class="contact-form clearfix">
+                    <div class="section-field">
+                        <i class="fa-solid fa-user"></i>
+                        <input id="name" type="text" placeholder="@Localizer["Contact_Us_Form_Name"]" name="name" required value="">
+                    </div>
+                    <div class="section-field">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                        <input id="email" type="email" placeholder="@Localizer["Contact_Us_Form_Email"]" name="email" required value="">
+                    </div>
+                    <div class="section-field">
+                        <i class="fa-solid fa-brands fa-whatsapp"></i>
+                        <input id="whatsapp" type="tel" placeholder="@Localizer["Contact_Us_Form_WhatsApp"]" name="whatsapp" required value="">
+                    </div>
+                    <div class="section-field textarea">
+                        <i class="fa-solid fa-pencil"></i>
+                        <textarea id="message" class="input-message" placeholder="@Localizer["Contact_Us_Form_Message"]" rows="7" name="message" required></textarea>
+                    </div>
+                    <a href="#" class="button mt-20" id="contact-submit">
+                        <span>@Localizer["Contact_Us_Form_Button"] </span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="row mt-40">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="contact-add">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p class="text-white">PowerByte<br> KR 58C, #47-30, La Floresta, Cartagena, CO</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="contact-add">
+                        <i class="fa-solid fa-brands fa-whatsapp"></i>
+                        <div>
+                            <p class="text-white mb-1">
+                                <a href="@Localizer["WhatsApp_URL_JD"]" target="_blank" class="text-white text-decoration-none">
+                                    +57 301 2550304
+                                </a>
+                            </p>
+                            <p class="text-white mb-1">
+                                <a href="@Localizer["WhatsApp_URL_JM"]" target="_blank" class="text-white text-decoration-none">
+                                    +57 300 4595775
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="contact-add">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                        <p class="text-white"> contacto@powerbytelatam.com<br> soporte@powerbytelatam.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
